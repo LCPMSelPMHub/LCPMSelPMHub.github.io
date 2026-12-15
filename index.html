@@ -17,19 +17,24 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ari
 <div class="b"><div class="t">LCPMSel PM HUB</div><div class="s" id="s"></div><div id="m">Opening the register...</div></div>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbxgaIDMNAVUuaVu4fGCKI3bgQ1cR4xZg6swBZvh4KcsNGhhj25z3QiaPOWtRwS4i8_o/exec";
+var K = "lcpmsel_pmhub_page";
+function show(h) { document.open(); document.write(h); document.close(); }
 function go() {
   document.getElementById("s").style.display = "";
   document.getElementById("m").textContent = "Opening the register...";
   fetch(API, { method: "POST", redirect: "follow", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ fn: "apiPage", args: [] }) })
     .then(function (r) { return r.json(); })
-    .then(function (r) { if (!r.ok) throw new Error(r.err); document.open(); document.write(r.v); document.close(); })
+    .then(function (r) { if (!r.ok) throw new Error(r.err); try { localStorage.setItem(K, r.v); } catch (e) {} show(r.v); })
     .catch(function () {
       document.getElementById("s").style.display = "none";
       document.getElementById("m").innerHTML = "The register could not open. Please check the phone has internet, then try again.<br><button onclick=\"go()\">Try again</button>";
     });
 }
-go();
+// The screens are kept on this device after the first open, so the register opens at once.
+var kept = null; try { kept = localStorage.getItem(K); } catch (e) {}
+var shown = false;
+if (kept) document.addEventListener("DOMContentLoaded", function () { if (shown) return; shown = true; setTimeout(function () { show(kept); }, 0); }, { once: true }); else go();
 </script>
 </body>
 </html>
