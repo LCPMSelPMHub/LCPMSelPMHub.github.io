@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FF5717">
+<title>LCPMSel PM Hub</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#fbf8f3;color:#1f1f1f;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+.b{padding:24px;max-width:340px}.t{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#ff5717}
+.s{width:28px;height:28px;border:3px solid #e5ded3;border-top-color:#ff5717;border-radius:50%;margin:18px auto;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}button{margin-top:14px;padding:10px 18px;border:0;border-radius:3px;background:#1f1f1f;color:#fff;font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="b"><div class="t">LCPMSel PM HUB</div><div class="s" id="s"></div><div id="m">Opening the register...</div></div>
+<script>
+var API = "https://script.google.com/macros/s/AKfycbxgaIDMNAVUuaVu4fGCKI3bgQ1cR4xZg6swBZvh4KcsNGhhj25z3QiaPOWtRwS4i8_o/exec";
+function go() {
+  document.getElementById("s").style.display = "";
+  document.getElementById("m").textContent = "Opening the register...";
+  fetch(API, { method: "POST", redirect: "follow", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ fn: "apiPage", args: [] }) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) { if (!r.ok) throw new Error(r.err); document.open(); document.write(r.v); document.close(); })
+    .catch(function () {
+      document.getElementById("s").style.display = "none";
+      document.getElementById("m").innerHTML = "The register could not open. Please check the phone has internet, then try again.<br><button onclick=\"go()\">Try again</button>";
+    });
+}
+go();
+</script>
+</body>
+</html>
