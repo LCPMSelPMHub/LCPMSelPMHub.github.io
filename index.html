@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FF5717">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PM Hub">
 <title>LCPMSel PM Hub</title>
 <style>
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#fbf8f3;color:#1f1f1f;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
@@ -17,8 +23,21 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ari
 <div class="b"><div class="t">LCPMSel PM HUB</div><div class="s" id="s"></div><div id="m">Opening the register...</div></div>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbxgaIDMNAVUuaVu4fGCKI3bgQ1cR4xZg6swBZvh4KcsNGhhj25z3QiaPOWtRwS4i8_o/exec";
-var K = "lcpmsel_pmhub_page";
-function show(h) { document.open(); document.write(h); document.close(); }
+var K = "lcpmsel_pmhub_page", LAST = "lcpmsel_pmhub_last";
+// The installed app opens without a site code. This device remembers the last site or HQ link it opened,
+// so the app and its long-press shortcuts (?go=today, def, att) open the same register.
+(function () {
+  var q = location.search, h = location.hash, s = (q.match(/[?&]s=([A-Za-z0-9]{1,12})/) || [])[1], k = (h.match(/hq=([^&]+)/) || [])[1];
+  var go = (q.match(/[?&]go=(today|def|att)/) || [])[1];
+  try {
+    if (s || k) localStorage.setItem(LAST, k ? "#hq=" + k : "?s=" + s.toUpperCase());
+    else { var l = localStorage.getItem(LAST); if (l) history.replaceState(null, "", location.pathname + (l.charAt(0) === "#" ? (go ? "?go=" + go : "") + l : l + (go ? "&go=" + go : ""))); }
+  } catch (e) {}
+})();
+if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
+var HEAD = '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">' +
+  '<meta name="theme-color" content="#FF5717"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PM Hub">';
+function show(h) { h = String(h).replace(/<head>/i, "<head>" + HEAD); document.open(); document.write(h); document.close(); }
 function go() {
   document.getElementById("s").style.display = "";
   document.getElementById("m").textContent = "Opening the register...";
