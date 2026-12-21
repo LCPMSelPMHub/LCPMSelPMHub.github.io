@@ -1,7 +1,7 @@
-// LCPMSel PM Hub: small offline helper for the installed app.
+// PM Hub Next Gen: small offline helper for the installed app.
 // It keeps a copy of the front page so the app opens even with a weak signal.
 // It never stores site data: every request to the register goes straight to the server.
-var SHELL = 'pmhub-shell-1';
+var SHELL = 'pmhub-shell-2';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) {
     return c.addAll(['./', './manifest.webmanifest', './icon-192.png']);

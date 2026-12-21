@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "LCPMSel PM Hub",
-  "short_name": "PM Hub",
-  "description": "LCPMSel PM Hub site register",
+  "name": "PM Hub Next Gen",
+  "short_name": "PM Hub NG",
+  "description": "LCPMSel PM Hub Next Gen",
   "start_url": "./?app=1",
   "scope": "./",
   "display": "standalone",
